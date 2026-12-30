@@ -267,7 +267,11 @@ export const App: React.FC = () => {
                             <span className="text-5xl font-bold font-mono text-white mb-1 tracking-wider">
                                 {formatTime(timeLeft)}
                             </span>
-                            <span className={`text-sm font-medium tracking-widest uppercase ${isWork ? 'text-indigo-300' : 'text-pink-300'}`}>
+                            <span
+                                aria-live="polite"
+                                aria-atomic="true"
+                                className={`text-sm font-medium tracking-widest uppercase ${isWork ? 'text-indigo-300' : 'text-pink-300'}`}
+                            >
                                 {status === TimerStatus.PAUSED ? 'PAUSED' : (isWork ? 'FOCUS' : 'BREAK')}
                             </span>
                         </div>
